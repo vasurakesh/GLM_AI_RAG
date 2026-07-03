@@ -1,0 +1,780 @@
+Objective
+
+Act as a Senior Python Architect, Django Architect, AI Engineer, Machine Learning Engineer, Vector Database Expert, and Enterprise Software Architect.
+
+Develop a complete production-ready Knowledge Management AI platform using Django running on Windows 11 (without Docker).
+
+The application should implement the following architecture.
+
+                    Django
+                       │
+          ┌────────────┴────────────┐
+          │                         │
+ Upload Documents              Chat Window
+          │                         │
+          ▼                         ▼
+   Document Pipeline         User Prompt
+          │                         │
+          ▼                         ▼
+ OCR / Parser              Query Embedding
+          │                         │
+          ▼                         ▼
+ Text Chunking         Similarity Search
+          │                         │
+          ▼                         ▼
+ Embedding Model        Vector Database
+          │                         │
+          └──────────────┬──────────┘
+                         ▼
+                Context Builder
+                         ▼
+                  AI Agent Layer
+                         ▼
+                  Ollama LLM
+                         ▼
+                   Final Answer
+Development Environment
+
+The solution must run completely offline.
+
+Operating System
+
+Windows 11
+
+IDE
+
+Visual Studio Code
+
+Programming Language
+
+Python 3.12
+
+Framework
+
+Django 5.x
+
+Database
+
+Sqlite
+
+ORM
+
+Django ORM
+
+Web Server
+
+Django Development Server
+
+No Docker
+
+No Kubernetes
+
+No Linux
+
+Everything should run locally.
+
+AI Models
+
+Use only local models through Ollama.
+
+Recommended models
+
+Embedding Model
+
+nomic-embed-text
+
+Primary LLM
+
+Qwen3 14B Instruct
+
+Alternative
+
+Llama 3.1 8B Instruct
+
+Reasoning Model
+
+DeepSeek-R1
+
+Code Model
+
+Qwen2.5-Coder
+
+The architecture must allow changing models from the Django Admin panel without changing code.
+
+OCR Engine
+
+Support OCR for scanned PDFs and images.
+
+Use
+
+Tesseract OCR
+
+Libraries
+
+pytesseract
+
+pdf2image
+
+Pillow
+
+Supported Documents
+
+Implement upload support for
+
+PDF
+
+DOCX
+
+DOC
+
+XLSX
+
+XLS
+
+CSV
+
+TXT
+
+HTML
+
+RTF
+
+PPTX
+
+ZIP
+
+PNG
+
+JPG
+
+JPEG
+
+TIFF
+
+If ZIP is uploaded
+
+Automatically extract
+
+Scan every file
+
+Index every document
+
+Document Pipeline
+
+After upload
+
+Store original file.
+
+Generate SHA256 hash.
+
+Prevent duplicate uploads.
+
+Extract text.
+
+OCR if necessary.
+
+Normalize Unicode.
+
+Remove unwanted spaces.
+
+Remove headers and footers.
+
+Extract metadata.
+
+Split into semantic chunks.
+
+Generate embeddings.
+
+Store embeddings.
+
+Store metadata.
+
+Mark indexing complete.
+
+Chunking Strategy
+
+Implement configurable chunking.
+
+Chunk Size
+
+1024 tokens
+
+Overlap
+
+150 tokens
+
+Support
+
+Paragraph chunking
+
+Sentence chunking
+
+Recursive chunking
+
+Semantic chunking
+
+Administrator can choose chunking strategy.
+
+Embedding
+
+Generate embeddings using Ollama.
+
+Model
+
+nomic-embed-text
+
+Store
+
+Embedding Vector
+
+Chunk Text
+
+Source File
+
+Page Number
+
+Paragraph Number
+
+Chunk ID
+
+Created Date
+
+Vector Database
+
+Do not use cloud services.
+
+Support
+
+FAISS
+
+or
+
+ChromaDB
+
+The implementation should abstract the vector database behind a service so another backend can be swapped later.
+
+Store
+
+Embeddings
+
+Metadata
+
+Chunk IDs
+
+Document IDs
+
+Django Modules
+
+Implement the following apps.
+
+Authentication
+
+Knowledge Base
+
+Document Upload
+
+OCR
+
+Embedding Service
+
+Vector Search
+
+AI Agent
+
+Chat
+
+Audit Logs
+
+Settings
+
+Dashboard
+
+Administration
+
+Django Admin
+
+Administrator should manage
+
+Users
+
+Roles
+
+Permissions
+
+AI Models
+
+Embedding Models
+
+Chunk Size
+
+Overlap
+
+Prompt Templates
+
+Vector Database Settings
+
+Ollama Settings
+
+OCR Settings
+
+Maximum Upload Size
+
+Allowed File Types
+
+AI Parameters
+
+Temperature
+
+Top P
+
+Top K
+
+Max Tokens
+
+User Interface
+
+Modern responsive interface.
+
+Use
+
+AdminLTE
+
+Bootstrap 5
+
+AJAX
+
+HTMX
+
+FontAwesome
+
+Features
+
+Drag-and-drop upload
+
+Progress bar
+
+Real-time indexing status
+
+Document list
+
+Search
+
+Chat window
+
+Dark mode
+
+Light mode
+
+Chat Interface
+
+Similar to ChatGPT.
+
+Left panel
+
+Conversation history
+
+Middle
+
+Chat messages
+
+Right
+
+Retrieved context
+
+Sources
+
+Confidence
+
+Each answer should display
+
+Source documents
+
+Similarity score
+
+Retrieved chunks
+
+Model used
+
+Generation time
+
+RAG Pipeline
+
+When user asks a question
+
+Generate query embedding.
+
+Search vector database.
+
+Retrieve Top-K chunks.
+
+Re-rank results.
+
+Build context.
+
+Send context to Ollama.
+
+Generate answer.
+
+Return answer with citations.
+
+AI Agent Layer
+
+Create an Agent responsible for
+
+Planning
+
+Retrieval
+
+Context validation
+
+Prompt generation
+
+Hallucination reduction
+
+Citation generation
+
+Memory
+
+Conversation history
+
+Token optimization
+
+Prompt Template
+
+The Agent should automatically generate prompts like
+
+"You are an enterprise knowledge assistant.
+
+Answer only using the supplied context.
+
+If the answer is unavailable,
+respond that the information is not found.
+
+Never hallucinate.
+
+Always cite the document name,
+page number,
+and paragraph.
+
+Context:
+
+{{Retrieved Chunks}}
+
+Question
+
+{{User Prompt}}
+
+Answer"
+
+Conversation Memory
+
+Store
+
+Question
+
+Answer
+
+Retrieved chunks
+
+Context
+
+Timestamp
+
+User
+
+Conversation
+
+Allow reopening previous conversations.
+
+Database Design
+
+Generate complete Sqlite schema.
+
+Include
+
+Primary Keys
+
+Foreign Keys
+
+Indexes
+
+Constraints
+
+Audit Fields
+
+Soft Delete
+
+Created By
+
+Modified By
+
+Created Date
+
+Modified Date
+
+Security
+
+Implement
+
+Authentication
+
+Role Based Authorization
+
+CSRF
+
+XSS Protection
+
+SQL Injection Prevention
+
+File Validation
+
+Virus Scan Hook
+
+Upload Limits
+
+Secure File Storage
+
+Session Timeout
+
+Logging
+
+Maintain logs for
+
+Uploads
+
+OCR
+
+Embedding
+
+Search
+
+LLM Calls
+
+Errors
+
+User Activity
+
+Performance
+
+Performance
+
+Implement
+
+Async document processing
+
+Background indexing
+
+Caching
+
+Batch embedding generation
+
+Incremental indexing
+
+Lazy loading
+
+Pagination
+
+API
+
+Develop REST APIs for
+
+Upload
+
+Search
+
+Embedding
+
+Chat
+
+Documents
+
+OCR
+
+Settings
+
+Users
+
+Conversation
+
+Health Check
+
+Project Structure
+
+Generate a clean enterprise folder structure.
+
+Separate
+
+Models
+
+Views
+
+Services
+
+Repositories
+
+Utilities
+
+Prompts
+
+AI
+
+Embeddings
+
+OCR
+
+Agents
+
+API
+
+Templates
+
+Static
+
+Media
+
+Management Commands
+
+Configuration
+
+Create configuration files for
+
+SQLite
+
+Ollama
+
+FAISS
+
+ChromaDB
+
+Logging
+
+OCR
+
+Media
+
+Static
+
+Environment Variables
+
+Installation Guide
+
+Generate
+
+Python installation
+
+Virtual Environment
+
+Required Packages
+
+Tesseract installation
+
+Ollama installation
+
+SQLite configuration
+
+Django migration
+
+Admin user creation
+
+Running server
+
+Testing
+
+Testing
+
+Generate
+
+Unit Tests
+
+Integration Tests
+
+OCR Tests
+
+Embedding Tests
+
+RAG Tests
+
+API Tests
+
+UI Tests
+
+Performance Tests
+
+Documentation
+
+Generate
+
+Architecture documentation
+
+Class diagrams
+
+Sequence diagrams
+
+ER diagram
+
+API documentation
+
+Deployment guide
+
+Developer guide
+
+Administrator guide
+
+User manual
+
+Troubleshooting guide
+
+Coding Standards
+
+Follow
+
+PEP 8
+
+SOLID Principles
+
+Repository Pattern
+
+Service Layer Pattern
+
+Dependency Injection where appropriate
+
+Reusable utilities
+
+Type hints
+
+Docstrings
+
+Logging
+
+Exception handling
+
+No duplicated code
+
+Expected Output
+
+Generate the project incrementally in multiple phases rather than producing all code at once. Each phase should include complete, runnable code before moving to the next.
+
+Phase 1: Project setup, virtual environment, dependencies, and folder structure.
+
+Phase 2: Database schema, Django models, migrations, and SQLite configuration.
+
+Phase 3: Authentication, role-based authorization, and AdminLTE integration.
+
+Phase 4: Document upload module with ZIP extraction, OCR, text extraction, and metadata processing.
+
+Phase 5: Text chunking, embedding generation with Ollama, and vector database integration.
+
+Phase 6: RAG pipeline, context builder, AI agent layer, and Ollama integration.
+
+Phase 7: Chat interface, conversation history, citations, and source inspection.
+
+Phase 8: Logging, performance optimization, testing, documentation, and production hardening.
+
+At the end of each phase:
+
+Explain the design decisions.
+Provide complete source code.
+Include the directory structure.
+List all required commands.
+Describe how to test the completed phase before proceeding.
+Guide me step by step as for a layman

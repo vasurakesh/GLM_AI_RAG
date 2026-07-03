@@ -1,0 +1,27 @@
+<!-- templates/chat/partials/chat_message.html -->
+<div class="mb-3 d-flex {% if msg.role == 'user' %}justify-content-end{% else %}justify-content-start{% endif %}"
+     data-sources='{{ sources|default:"{}" }}'>
+
+    {% if msg.role == 'user' %}
+        <div class="chat-bubble user-bubble">
+            {{ msg.content }}
+        </div>
+    {% else %}
+        <div class="chat-bubble ai-bubble" style="min-width: 60%;">
+            <div class="text-small text-muted mb-1" style="font-size: 0.7rem;">
+                {% if model %}Model: {{ model }}{% endif %}
+                {% if timings %} | {{ timings }}{% endif %}
+            </div>
+            <div style="white-space: pre-wrap;">{{ msg.content }}</div>
+            
+            {% if sources %}
+                <div class="mt-2 pt-2 border-top" style="font-size: 0.75rem;">
+                    <strong>Citations:</strong>
+                    {% for key in sources.keys %}
+                        <span class="badge badge-secondary mr-1">{{ key }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-info">
+            <div class="inner">
+                <h3>{{ doc_count }}</h3>
+                <p>Documents</p>
+            </div>
+            <div class="icon"><i class="ion ion-document-text"></i></div>
+            <a href="{% url 'document_upload' %}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-success">
+            <div class="inner">
+                <h3>{{ chunk_count }}</h3>
+                <p>Chunks Indexed</p>
+            </div>
+            <div class="icon"><i class="ion ion-database"></i></div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-warning">
+            <div class="inner">
+                <h3>{{ conv_count }}</h3>
+                <p>Conversations</p>
+            </div>
+            <div class="icon"><i class="ion ion-chatbubbles"></i></div>
+            <a href="{% url 'chat_list' %}" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+    <div class="col-lg-3 col-6">
+        <!-- Dynamically changes color based on Ollama status -->
+        <div class="small-box bg-{{ ollama_status_class }}">
+            <div class="inner">
+                <h3>{{ ollama_status }}</h3>
+                <p>Ollama Status</p>
+            </div>
+            <div class="icon"><i class="ion ion-cloud"></i></div>
+            <a href="{% url 'health_check' %}" class="small-box-footer">Health Check <i class="fas fa-arrow-circle-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Recent Conversations Panel -->
+    <section class="col-lg-6 connectedSortable">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-history mr-1"></i> Recent Conversations</h3>
+            </div>
+            <div class="card-body p-0">
+                <ul class="nav flex-column">
+                    {% for chat in recent_chats %}
+                    <li class="nav-item">
+                        <a href="{% url 'chat_conversation' pk=chat.id %}" class="nav-link">
+                            <i class="fas fa-comment mr-2"></i> {{ chat.title }}
+                            <span class="float-right text-muted text-sm">{{ chat.updated_at|timesince }} ago</span>
+                        </a>
+                    </li>
+                    {% empty %}
+                    <li class="nav-item text-center p-3 text-muted">No conversations yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Info Panel -->
+    <section class="col-lg-6 connectedSortable">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-info-circle mr-1"></i> System Configuration</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6 border-right p-2 text-center">
+                        <strong>Embedding Model</strong><br>
+                        <span class="text-muted" style="font-size:0.8rem">{{ ollama_embed }}</span>
+                    </div>
+                    <div class="col-6 p-2 text-center">
+                        <strong>LLM Model</strong><br>
+                        <span class="text-muted" style="font-size:0.8rem">{{ ollama_llm }}</span>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-6 border-right p-2 text-center">
+                        <strong>Vector DB</strong><br>
+                        <span class="text-muted" style="font-size:0.8rem">{{ vector_db }}</span>
+                    </div>
+                    <div class="col-6 p-2 text-center">
+                        <strong>Platform</strong><br>
+                        <span class="text-muted" style="font-size:0.8rem">Offline Local AI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

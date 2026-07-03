@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block page_title %}AI Chat{% endblock %}
+{% block breadcrumb %}AI Chat{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Chat Bubble Styling */
+    .chat-bubble {
+        max-width: 80%;
+        padding: 12px 16px;
+        border-radius: 15px;
+        position: relative;
+        word-wrap: break-word;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .user-bubble {
+        background-color: #007bff;
+        color: white;
+        margin-left: auto;
+        border-bottom-right-radius: 0;
+    }
+    .ai-bubble {
+        background-color: #f1f3f5;
+        color: #343a40;
+        margin-right: auto;
+        border-bottom-left-radius: 0;
+    }
+    .dark-mode .ai-bubble {
+        background-color: #343a40;
+        color: #dee2e6;
+    }
+    /* Chat Window scrolling */
+    #chat-messages {
+        height: 65vh;
+        overflow-y: auto;
+        scroll-behavior: smooth;
+    }
+    /* Sidebar list */
+    .conversation-item {
+        cursor: pointer;
+        padding: 10px 15px;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .conversation-item:hover, .conversation-item.active {
+        background-color: #007bff;
+        color: white;
+    }
+    .dark-mode .conversation-item:hover, .dark-mode .conversation-item.active {
+        background-color: #343a40;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row" style="height: 80vh;">
+    
+    <!-- LEFT PANEL: Conversations -->
+    <div class="col-md-3 border-right p-0">
+        <div class="p-2 border-bottom">
+            <a href="{% url 'create_conversation' %}" class="btn btn-primary btn-block btn-sm">
+                <i class="fas fa-plus mr-1"></i> New Chat
+            </a>
+        </div>
+        <div class="overflow-auto" style="max-height: 75vh;">
+            {% for conv in conversations %}
+            <div class="conversation-item {% if active_conversation.id == conv.id %}active{% endif %}">
+                <a href="{% url 'chat_conversation' pk=conv.id %}" class="text-decoration-none text-inherit">
+                    <i class="fas fa-comments mr-2"></i>{{ conv.title }}
+                </a>
+            </div>
+            {% empty %}
+            <div class="p-3 text-muted text-center small">No conversations yet</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- MIDDLE PANEL: Chat Window -->
+    <div class="col-md-5 d-flex flex-column p-0">
+        {% if active_conversation %}
+            <div class="p-3 border-bottom font-weight-bold">
+                {{ active_conversation.title }}
+            </div>
+            
+            <div id="chat-messages" class="p-3 flex-grow-1">
+                {% for msg in messages %}
+                    {% include 'chat/partials/chat_message.html' with msg=msg %}
+                {% endfor %}
+                <div id="loading-indicator" class="text-center p-3 d-none">
+                    <i class="fas fa-spinner fa-spin fa-2x text-primary"></i>
+                </div>
+            </div>
+
+            <div class="p-3 border-top bg-light">
+                <form hx-post="{% url 'send_message' pk=active_conversation.id %}" 
+                      hx-target="#chat-messages" 
+                      hx-swap="beforeend"
+                      hx-on::before-request="document.getElementById('loading-indicator').classList.remove('d-none')"
+                      hx-on::after-request="document.getElementById('loading-indicator').classList.add('d-none'); this.reset(); scrollChat();">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        <input type="text" name="message" class="form-control" placeholder="Ask your knowledge base..." required autofocus>
+                        <div class="input-group-append">
+                            <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        {% else %}
+            <div class="align-items-center d-flex justify-content-center text-muted h-100">
+                <div class="text-center">
+                    <i class="fas fa-robot fa-3x mb-3"></i>
+                    <h5>Select or create a conversation</h5>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- RIGHT PANEL: Sources & Context -->
+    <div class="col-md-4 border-left p-0 bg-light">
+        <div class="p-3 border-bottom font-weight-bold bg-white">
+            <i class="fas fa-layer-group mr-2"></i>Retrieved Context
+        </div>
+        <div id="sources-panel" class="p-3 overflow-auto small" style="max-height: 75vh;">
+            <div class="text-muted text-center mt-5">
+                <i class="fas fa-database fa-2x mb-3"></i><br>
+                Sources will appear here when you ask a question.
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function scrollChat() {
+        let chatBox = document.getElementById('chat-messages');
+        chatBox.scrollTop = chatBox.scrollHeight;
+        
+        // Update Sources Panel with data from the last AI message
+        setTimeout(() => {
+            let lastMsg = chatBox.lastElementChild;
+            if (lastMsg && lastMsg.dataset.sources) {
+                let sources = JSON.parse(lastMsg.dataset.sources);
+                let sourcesHtml = '<h6 class="mt-2">Sources used:</h6>';
+                
+                for (let key in sources) {
+                    let src = sources[key];
+                    let scorePercent = (1 - src.similarity_score) * 100; // Lower distance = higher similarity
+                    sourcesHtml += `
+                        <div class="card mb-2">
+                            <div class="card-body p-2">
+                                <strong>${key}</strong> (${scorePercent.toFixed(1)}% match)<br>
+                                <span class="text-muted"><i class="fas fa-file"></i> ${src.file_name}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+                document.getElementById('sources-panel').innerHTML = sourcesHtml;
+            }
+        }, 100);
+    }
+    
+    // Scroll to bottom on initial load
+    document.addEventListener('DOMContentLoaded', () => { scrollChat(); });
+</script>
+{% endblock %}

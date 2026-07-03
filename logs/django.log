@@ -1,0 +1,103 @@
+INFO 2026-07-04 01:29:12,727 autoreload 10360 6708 Watching for file changes with StatReloader
+INFO 2026-07-04 01:29:48,433 autoreload 10360 6708 C:\projects\knowledge_ai\core\settings.py changed, reloading.
+INFO 2026-07-04 01:29:50,928 autoreload 19320 11872 Watching for file changes with StatReloader
+INFO 2026-07-04 01:37:24,155 autoreload 11748 6224 Watching for file changes with StatReloader
+WARNING 2026-07-04 01:37:41,510 log 11748 19412 Forbidden (CSRF token from POST incorrect.): /admin/logout/
+WARNING 2026-07-04 01:37:41,535 basehttp 11748 19412 "POST /admin/logout/ HTTP/1.1" 403 2503
+WARNING 2026-07-04 01:37:44,765 base 11748 19412 Method Not Allowed (GET): /admin/logout/
+WARNING 2026-07-04 01:37:44,781 log 11748 19412 Method Not Allowed: /admin/logout/
+WARNING 2026-07-04 01:37:44,781 basehttp 11748 19412 "GET /admin/logout/ HTTP/1.1" 405 0
+INFO 2026-07-04 01:37:51,083 basehttp 11748 19412 "GET /admin/ HTTP/1.1" 200 15682
+INFO 2026-07-04 01:37:51,116 basehttp 11748 14548 "GET /static/admin/css/dark_mode.css HTTP/1.1" 304 0
+INFO 2026-07-04 01:37:51,116 basehttp 11748 19412 "GET /static/admin/css/base.css HTTP/1.1" 304 0
+INFO 2026-07-04 01:37:51,116 basehttp 11748 18988 "GET /static/admin/js/theme.js HTTP/1.1" 304 0
+INFO 2026-07-04 01:37:51,133 basehttp 11748 18988 "GET /static/admin/css/nav_sidebar.css HTTP/1.1" 304 0
+INFO 2026-07-04 01:37:51,133 basehttp 11748 14548 "GET /static/admin/css/responsive.css HTTP/1.1" 304 0
+INFO 2026-07-04 01:37:51,133 basehttp 11748 19412 "GET /static/admin/css/dashboard.css HTTP/1.1" 304 0
+INFO 2026-07-04 01:37:51,138 basehttp 11748 19412 "GET /static/admin/js/nav_sidebar.js HTTP/1.1" 304 0
+INFO 2026-07-04 01:37:51,154 basehttp 11748 14548 "GET /static/admin/img/icon-changelink.svg HTTP/1.1" 304 0
+INFO 2026-07-04 01:37:51,154 basehttp 11748 19412 "GET /static/admin/img/icon-addlink.svg HTTP/1.1" 304 0
+INFO 2026-07-04 01:37:51,154 basehttp 11748 18988 "GET /static/admin/img/icon-deletelink.svg HTTP/1.1" 304 0
+INFO 2026-07-04 01:37:54,128 basehttp 11748 18988 "POST /admin/logout/ HTTP/1.1" 302 0
+INFO 2026-07-04 01:37:54,145 basehttp 11748 18988 "GET /login/ HTTP/1.1" 200 2635
+INFO 2026-07-04 01:37:57,925 basehttp 11748 18988 "POST /login/ HTTP/1.1" 302 0
+INFO 2026-07-04 01:37:57,959 basehttp 11748 18988 "GET /dashboard/ HTTP/1.1" 200 7883
+INFO 2026-07-04 01:38:02,719 basehttp 11748 18988 "GET / HTTP/1.1" 302 0
+INFO 2026-07-04 01:38:02,743 basehttp 11748 18988 "GET /dashboard/ HTTP/1.1" 200 7883
+INFO 2026-07-04 01:38:05,467 basehttp 11748 18988 "GET /chat/ HTTP/1.1" 200 11356
+INFO 2026-07-04 01:38:22,536 basehttp 11748 18988 "GET /api/health/ HTTP/1.1" 200 90
+INFO 2026-07-04 01:42:24,617 basehttp 11748 18988 "GET /dashboard/ HTTP/1.1" 200 7883
+INFO 2026-07-04 01:42:27,755 basehttp 11748 18988 "GET /chat/ HTTP/1.1" 200 11356
+INFO 2026-07-04 01:42:30,292 basehttp 11748 18988 "GET /admin/ HTTP/1.1" 200 15682
+INFO 2026-07-04 01:42:38,634 basehttp 11748 18988 "GET /dashboard/ HTTP/1.1" 200 7883
+INFO 2026-07-04 01:42:39,916 basehttp 11748 18988 "GET / HTTP/1.1" 302 0
+INFO 2026-07-04 01:42:39,949 basehttp 11748 18988 "GET /dashboard/ HTTP/1.1" 200 7883
+WARNING 2026-07-04 01:45:44,455 base 11748 18988 Method Not Allowed (GET): /logout/
+WARNING 2026-07-04 01:45:44,483 log 11748 18988 Method Not Allowed: /logout/
+WARNING 2026-07-04 01:45:44,483 basehttp 11748 18988 "GET /logout/ HTTP/1.1" 405 0
+WARNING 2026-07-04 01:46:01,837 base 11748 18988 Method Not Allowed (GET): /admin/logout/
+WARNING 2026-07-04 01:46:01,850 log 11748 18988 Method Not Allowed: /admin/logout/
+WARNING 2026-07-04 01:46:01,852 basehttp 11748 18988 "GET /admin/logout/ HTTP/1.1" 405 0
+INFO 2026-07-04 01:46:07,299 basehttp 11748 18988 "GET /admin/ HTTP/1.1" 200 15682
+INFO 2026-07-04 01:46:09,825 basehttp 11748 18988 "POST /admin/logout/ HTTP/1.1" 302 0
+INFO 2026-07-04 01:46:09,835 basehttp 11748 18988 "GET /login/ HTTP/1.1" 200 2635
+INFO 2026-07-04 01:46:16,673 basehttp 11748 18988 "POST /login/ HTTP/1.1" 302 0
+INFO 2026-07-04 01:46:16,706 basehttp 11748 18988 "GET /dashboard/ HTTP/1.1" 200 7883
+WARNING 2026-07-04 01:46:23,039 base 11748 18988 Method Not Allowed (GET): /logout/
+WARNING 2026-07-04 01:46:23,064 log 11748 18988 Method Not Allowed: /logout/
+WARNING 2026-07-04 01:46:23,072 basehttp 11748 18988 "GET /logout/ HTTP/1.1" 405 0
+INFO 2026-07-04 01:46:27,422 basehttp 11748 18988 "GET /admin/ HTTP/1.1" 200 15682
+INFO 2026-07-04 01:56:15,049 autoreload 11748 6224 C:\projects\knowledge_ai\dashboard\views.py changed, reloading.
+INFO 2026-07-04 01:56:17,509 autoreload 8168 8668 Watching for file changes with StatReloader
+INFO 2026-07-04 01:57:18,826 autoreload 11680 18704 Watching for file changes with StatReloader
+WARNING 2026-07-04 01:57:35,399 base 11680 16144 Method Not Allowed (GET): /logout/
+WARNING 2026-07-04 01:57:35,416 log 11680 16144 Method Not Allowed: /logout/
+WARNING 2026-07-04 01:57:35,417 basehttp 11680 16144 "GET /logout/ HTTP/1.1" 405 0
+INFO 2026-07-04 01:57:42,207 basehttp 11680 16144 "GET /admin/ HTTP/1.1" 200 15682
+INFO 2026-07-04 01:57:44,464 basehttp 11680 16144 "POST /admin/logout/ HTTP/1.1" 302 0
+INFO 2026-07-04 01:57:44,477 basehttp 11680 16144 "GET /login/ HTTP/1.1" 200 2635
+INFO 2026-07-04 01:57:47,697 basehttp 11680 16144 "POST /login/ HTTP/1.1" 302 0
+INFO 2026-07-04 01:57:49,465 basehttp 11680 16144 "GET /dashboard/ HTTP/1.1" 200 11292
+INFO 2026-07-04 01:57:58,902 basehttp 11680 16144 "GET /api/health/ HTTP/1.1" 200 90
+INFO 2026-07-04 01:58:03,400 basehttp 11680 16144 "GET /chat/ HTTP/1.1" 200 11364
+INFO 2026-07-04 01:58:09,706 basehttp 11680 16144 "GET /dashboard/ HTTP/1.1" 200 11292
+INFO 2026-07-04 01:58:15,256 basehttp 11680 16144 "GET /upload/ HTTP/1.1" 200 10187
+INFO 2026-07-04 01:58:28,618 basehttp 11680 16144 "GET /chat/ HTTP/1.1" 200 11364
+INFO 2026-07-04 01:58:29,984 basehttp 11680 16144 "GET /upload/ HTTP/1.1" 200 10187
+INFO 2026-07-04 01:58:34,603 basehttp 11680 16144 "GET /chat/ HTTP/1.1" 200 11364
+INFO 2026-07-04 01:58:37,684 basehttp 11680 16144 "GET /chat/new/ HTTP/1.1" 302 0
+INFO 2026-07-04 01:58:37,728 basehttp 11680 16144 "GET /chat/2a800f5f-5d2d-44bf-b8cf-5261a48ab8e1/ HTTP/1.1" 200 12832
+INFO 2026-07-04 01:58:48,383 basehttp 11680 16144 "POST /chat/2a800f5f-5d2d-44bf-b8cf-5261a48ab8e1/send/ HTTP/1.1" 200 563
+INFO 2026-07-04 01:58:53,034 basehttp 11680 16144 "GET /dashboard/ HTTP/1.1" 200 11677
+INFO 2026-07-04 01:58:54,850 basehttp 11680 16144 "GET /upload/ HTTP/1.1" 200 10187
+INFO 2026-07-04 01:59:00,434 basehttp 11680 16144 "GET /admin/ HTTP/1.1" 200 15682
+INFO 2026-07-04 01:59:00,502 basehttp 11680 16144 "GET /static/admin/css/base.css HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:00,506 basehttp 11680 1916 "GET /static/admin/css/dark_mode.css HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:00,514 basehttp 11680 18304 "GET /static/admin/css/dashboard.css HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:00,518 basehttp 11680 17924 "GET /static/admin/css/nav_sidebar.css HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:00,519 basehttp 11680 15612 "GET /static/admin/js/theme.js HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:00,522 basehttp 11680 9396 "GET /static/admin/css/responsive.css HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:00,529 basehttp 11680 9396 "GET /static/admin/js/nav_sidebar.js HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:00,544 basehttp 11680 9396 "GET /static/admin/img/icon-addlink.svg HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:00,545 basehttp 11680 15612 "GET /static/admin/img/icon-changelink.svg HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:00,547 basehttp 11680 17924 "GET /static/admin/img/icon-deletelink.svg HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:05,399 basehttp 11680 17924 "GET /admin/embeddings/documentchunk/ HTTP/1.1" 200 13347
+INFO 2026-07-04 01:59:05,433 basehttp 11680 17924 "GET /static/admin/css/changelists.css HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:05,454 basehttp 11680 1916 "GET /static/admin/js/admin/RelatedObjectLookups.js HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:05,455 basehttp 11680 9396 "GET /static/admin/js/jquery.init.js HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:05,456 basehttp 11680 15612 "GET /static/admin/js/vendor/jquery/jquery.js HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:05,456 basehttp 11680 18304 "GET /static/admin/js/core.js HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:05,456 basehttp 11680 16144 "GET /static/admin/js/actions.js HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:05,471 basehttp 11680 1916 "GET /static/admin/js/urlify.js HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:05,475 basehttp 11680 18304 "GET /static/admin/img/search.svg HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:05,475 basehttp 11680 15612 "GET /static/admin/js/prepopulate.js HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:05,476 basehttp 11680 9396 "GET /static/admin/js/vendor/xregexp/xregexp.js HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:05,494 basehttp 11680 15612 "GET /static/admin/js/filters.js HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:05,497 basehttp 11680 17924 "GET /admin/jsi18n/ HTTP/1.1" 200 3342
+INFO 2026-07-04 01:59:05,560 basehttp 11680 15612 "GET /static/admin/img/icon-viewlink.svg HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:05,562 basehttp 11680 17924 "GET /static/admin/img/tooltag-add.svg HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:10,072 basehttp 11680 17924 "GET /admin/documents/document/ HTTP/1.1" 200 16970
+INFO 2026-07-04 01:59:10,126 basehttp 11680 17924 "GET /admin/jsi18n/ HTTP/1.1" 200 3342
+INFO 2026-07-04 01:59:10,171 basehttp 11680 17924 "GET /static/admin/img/sorting-icons.svg HTTP/1.1" 304 0
+INFO 2026-07-04 01:59:19,453 basehttp 11680 17924 "POST /admin/logout/ HTTP/1.1" 302 0
+INFO 2026-07-04 01:59:19,466 basehttp 11680 17924 "GET /login/ HTTP/1.1" 200 2635

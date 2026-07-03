@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block page_title %}Knowledge Base Upload{% endblock %}
+{% block breadcrumb %}Upload{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card card-primary">
+            <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-cloud-upload-alt mr-2"></i>Upload Documents</h3>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data" id="uploadForm">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label>Select files (PDF, DOCX, Images, ZIP, etc.)</label>
+                        {{ form.files }}
+                        <small class="text-muted">You can select multiple files at once. Max size: 50MB.</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-upload mr-2"></i>Upload & Process</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card card-secondary">
+            <div class="card-header"><h3 class="card-title">Supported Formats</h3></div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li><i class="fas fa-file-pdf text-danger mr-2"></i>PDF (Native & Scanned OCR)</li>
+                    <li><i class="fas fa-file-word text-primary mr-2"></i>DOCX, DOC</li>
+                    <li><i class="fas fa-file-excel text-success mr-2"></i>XLSX, XLS, CSV</li>
+                    <li><i class="fas fa-file-powerpoint text-orange mr-2"></i>PPTX</li>
+                    <li><i class="fas fa-file-code text-info mr-2"></i>HTML, RTF, TXT</li>
+                    <li><i class="fas fa-file-image text-purple mr-2"></i>PNG, JPG, TIFF (OCR)</li>
+                    <li><i class="fas fa-file-archive text-dark mr-2"></i>ZIP (Auto-extract)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header"><h3 class="card-title">Recent Uploads</h3></div>
+            <div class="card-body p-0">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Type</th>
+                            <th>Size (KB)</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for doc in documents %}
+                        <tr>
+                            <td>{{ doc.file_name }}</td>
+                            <td><span class="badge badge-secondary">{{ doc.file_type|upper }}</span></td>
+                            <td>{{ doc.file_size|floatformat:0 }}</td>
+                            <td>
+                                {% if doc.status == 'completed' %}
+                                    <span class="badge badge-success">Completed</span>
+                                {% elif doc.status == 'failed' %}
+                                    <span class="badge badge-danger" title="{{ doc.error_message }}">Failed</span>
+                                {% else %}
+                                    <span class="badge badge-warning">Processing</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ doc.created_at|date:"M d, Y H:i" }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="5" class="text-center text-muted">No documents uploaded yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
